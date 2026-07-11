@@ -1,0 +1,880 @@
+/* ================================================
+   style.css — All the visual styling goes here
+
+   HOW CSS WORKS:
+   selector { property: value; }
+
+   selector = WHAT to style  (tag, class, id)
+   property = WHICH property to change
+   value    = what to change it TO
+
+   Examples:
+   h1 { color: red; }          ← all h1 tags become red
+   .btn { padding: 10px; }     ← elements with class="btn"
+   #hero { background: blue; } ← element with id="hero"
+================================================ */
+
+
+/* ================================================
+   1. CSS VARIABLES (Custom Properties)
+   Think of these as variables in C++:
+   int color = 0A192F;
+   You define once, use everywhere.
+   Change one value → updates the whole site!
+================================================ */
+:root {
+  /* :root targets the <html> element.
+     Variables defined here are available everywhere. */
+
+  --bg-dark:    #0A192F;   /* Main background: deep navy blue */
+  --bg-card:    #112240;   /* Card background: slightly lighter navy */
+  --accent:     #64FFDA;   /* Highlight color: cyan/mint */
+  --text-main:  #CCD6F6;   /* Main text: soft lavender white */
+  --text-dim:   #8892B0;   /* Secondary text: muted slate */
+  --white:      #E6F1FF;   /* Headings: near white */
+  --transition: all 0.3s ease;  /* Reusable animation value */
+}
+
+/* To USE a variable: var(--variable-name)
+   Example: color: var(--accent);  */
+
+
+/* ================================================
+   2. CSS RESET
+   Browsers add their own default margins and padding.
+   We remove all of them so we start fresh.
+================================================ */
+*, *::before, *::after {
+  /* * means: select EVERY element
+     ::before and ::after are pseudo-elements browsers add */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* box-sizing: border-box → width/height includes padding & border.
+     Without this, adding padding makes elements bigger unexpectedly. */
+}
+
+
+/* ================================================
+   3. BASE STYLES
+================================================ */
+html {
+  scroll-behavior: smooth;
+  /* When a nav link like href="#about" is clicked,
+     the page scrolls smoothly instead of jumping. */
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  /* font-family: try first font, if not found try next */
+  line-height: 1.7;
+  /* line-height: vertical space between lines of text.
+     1.7 = 1.7x the font size. Makes text readable. */
+}
+
+/* Links by default are blue and underlined. We reset that. */
+a {
+  text-decoration: none; /* remove underline */
+  color: inherit;        /* use parent element's color */
+}
+
+/* Lists have bullets by default. Remove them. */
+ul {
+  list-style: none;
+}
+
+/* Custom scrollbar (Chrome/Edge only) */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+
+/* ================================================
+   4. NAVBAR
+================================================ */
+#navbar {
+  position: fixed;
+  /* fixed → stays at the top even when you scroll.
+     The element is REMOVED from normal page flow. */
+
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Stretch across full screen width */
+
+  padding: 1rem 2rem;
+  /* padding: top-bottom  left-right
+     Same as: padding-top: 1rem; padding-right: 2rem;
+              padding-bottom: 1rem; padding-left: 2rem; */
+
+  display: flex;
+  /* Flexbox: arranges children in a row (default) or column.
+     The most powerful layout tool in CSS. */
+  justify-content: space-between;
+  /* Push logo to left, links to right */
+  align-items: center;
+  /* Center them vertically */
+
+  background: rgba(10, 25, 47, 0.9);
+  /* rgba(R, G, B, Alpha)
+     Alpha = opacity: 0 = transparent, 1 = solid
+     0.9 = 90% opaque — slightly see-through */
+
+  backdrop-filter: blur(10px);
+  /* Blurs whatever is BEHIND the navbar = glass effect */
+
+  border-bottom: 1px solid rgba(100, 255, 218, 0.15);
+
+  z-index: 1000;
+  /* z-index = stacking order. Higher number = on top.
+     1000 ensures navbar is above ALL other content. */
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.nav-links {
+  display: flex;
+  /* This makes the <li> items go SIDE BY SIDE */
+  gap: 2rem;
+  /* gap: space BETWEEN flex children */
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-family: 'Courier New', monospace;
+  transition: var(--transition);
+  /* transition: makes property changes animate smoothly
+     instead of snapping instantly */
+}
+
+.nav-links a:hover {
+  /* :hover activates when mouse is over the element */
+  color: var(--accent);
+}
+
+/* Hamburger: hidden on desktop, shown on mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Mobile nav menu (hidden by default) */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 60px;
+  right: 0;
+  width: 200px;
+  background: var(--bg-card);
+  border-left: 1px solid rgba(100, 255, 218, 0.2);
+  border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+  padding: 1.5rem;
+  z-index: 999;
+  border-radius: 0 0 0 10px;
+}
+
+.mobile-nav.open {
+  display: block;
+}
+/* JavaScript adds/removes the "open" class to show/hide this */
+
+.mobile-nav a {
+  display: block;
+  /* block → takes full width, stacks vertically */
+  padding: 0.7rem 0;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-family: 'Courier New', monospace;
+}
+
+.mobile-nav a:hover {
+  color: var(--accent);
+}
+
+
+/* ================================================
+   5. COMMON SECTION STYLES
+   Reusable styles shared by all sections
+================================================ */
+section {
+  padding: 5rem 2rem;
+  /* padding-top/bottom: 5rem = space above and below content
+     padding-left/right: 2rem = space on sides */
+  max-width: 1100px;
+  margin: 0 auto;
+  /* max-width + margin auto = centered content that doesn't
+     get too wide on large screens */
+}
+
+/* Make first section clear the fixed navbar */
+#hero {
+  padding-top: 0;
+}
+
+.section-label {
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  /* letter-spacing: space BETWEEN characters */
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-divider {
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 3rem;
+  border-radius: 2px;
+}
+
+/* .highlight class: makes any <span> glow with accent color */
+.highlight {
+  color: var(--accent);
+}
+
+
+/* ================================================
+   6. HERO SECTION
+================================================ */
+#hero {
+  min-height: 100vh;
+  /* 100vh = 100% of the VIEWPORT height
+     vh = "viewport height" unit
+     So hero always fills the full screen */
+
+  display: flex;
+  flex-direction: column;
+  /* flex-direction: column → stack children vertically */
+  justify-content: center;
+  /* center content vertically in the 100vh space */
+
+  padding-top: 80px;
+  /* Push content below the fixed navbar */
+}
+
+.hero-greeting {
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+
+  /* Fade-in animation */
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+  /* animation: name  duration  easing  fill-mode
+     forwards = keep the final state after animation ends
+     @keyframes fadeUp is defined at the bottom of this file */
+}
+
+.hero-name {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  /* clamp(min, preferred, max)
+     Font size: never below 2.5rem, never above 5rem,
+     ideally 8vw (8% of viewport width) = responsive! */
+
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards 0.2s;
+  /* 0.2s at the end = animation-delay: starts 0.2s later
+     Creates a staggered effect: greeting → name → role → ... */
+}
+
+.hero-role {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards 0.4s;
+}
+
+/* Typewriter cursor: the blinking | symbol */
+.cursor {
+  color: var(--accent);
+  font-weight: 300;
+  animation: blink 0.8s step-end infinite;
+  /* step-end: no smooth transition, just snap on/off
+     infinite: keeps blinking forever */
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }   /* visible */
+  50%       { opacity: 0; }  /* invisible */
+}
+
+.hero-description {
+  max-width: 500px;
+  /* Text doesn't span full screen width — easier to read */
+  color: var(--text-dim);
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards 0.6s;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  /* flex-wrap: wrap → if buttons don't fit in a row, they wrap to next line */
+
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards 0.8s;
+}
+
+
+/* ================================================
+   7. BUTTONS
+   Reusable button styles (.btn is shared)
+================================================ */
+.btn {
+  padding: 0.8rem 1.8rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  display: inline-block;
+  /* inline-block: behaves like text (sits in a line) but
+     respects width and height like a block element */
+}
+
+.btn-primary {
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.btn-primary:hover {
+  background: rgba(100, 255, 218, 0.1);
+  transform: translateY(-3px);
+  /* translateY(-3px) = move up by 3 pixels on hover
+     Creates a "floating" effect */
+  box-shadow: 0 5px 20px rgba(100, 255, 218, 0.2);
+}
+
+.btn-secondary {
+  background: var(--accent);
+  color: #0A192F;
+  /* Dark text on bright background = better contrast */
+  font-weight: 700;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px rgba(100, 255, 218, 0.3);
+}
+
+
+/* ================================================
+   8. ABOUT SECTION
+================================================ */
+.about-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  /* grid-template-columns: defines column widths
+     1.2fr 1fr = 2 columns. Left is 1.2x wider than right.
+     fr = "fraction" of available space */
+  gap: 4rem;
+  align-items: start;
+  /* align-items: start → items align to top of grid row */
+}
+
+.about-text p {
+  color: var(--text-dim);
+  margin-bottom: 1.2rem;
+  line-height: 1.9;
+}
+
+/* Tech skills list in 2 columns */
+.tech-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 2 equal columns */
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tech-list li {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-family: 'Courier New', monospace;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.tech-list li::before {
+  /* ::before → insert content BEFORE the element */
+  content: '▶';
+  /* content: the text to insert */
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.6rem;
+  top: 5px;
+}
+
+/* Stat cards grid on the right side of About */
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 0.3rem;
+}
+
+
+/* ================================================
+   9. SKILLS SECTION
+================================================ */
+#skills {
+  background: var(--bg-card);
+  max-width: 100%;
+  /* Override section max-width to go full width */
+  padding: 5rem 2rem;
+}
+
+.skills-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* repeat(auto-fit, minmax(280px, 1fr)):
+     auto-fit = create as many columns as fit
+     minmax(280px, 1fr) = each column min 280px, max 1fr
+     RESULT: Automatically creates 1, 2, or 3 columns
+             based on screen size. Responsive by default! */
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.skill-card {
+  background: var(--bg-dark);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: var(--transition);
+}
+
+.skill-card:hover {
+  border-color: rgba(100, 255, 218, 0.4);
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+/* Individual skill row */
+.skill-item {
+  margin-bottom: 1.2rem;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  /* Pushes skill name to left, percentage to right */
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.skill-track {
+  height: 6px;
+  background: rgba(100, 255, 218, 0.08);
+  /* The grey track behind the bar */
+  border-radius: 3px;
+  overflow: hidden;
+  /* Clips the fill bar so it doesn't go outside the track */
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0%;
+  /* Starts at 0% — JavaScript animates this to actual value */
+  background: linear-gradient(90deg, var(--accent), #7effec);
+  /* linear-gradient(direction, color1, color2)
+     90deg = left to right */
+  border-radius: 3px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  /* cubic-bezier: a custom easing curve
+     Starts fast, slows down at the end — feels natural */
+}
+
+
+/* ================================================
+   10. PROJECTS SECTION
+================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  /* column → stack children vertically
+     This lets us push tags to the bottom with margin-top: auto */
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.project-icon {
+  font-size: 2rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-links a {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  transition: var(--transition);
+}
+
+.project-links a:hover {
+  color: var(--accent);
+}
+
+.project-title {
+  color: var(--white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.project-description {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  flex-grow: 1;
+  /* flex-grow: 1 → this element takes up all remaining space
+     Pushes tags to the very bottom of the card */
+  margin-bottom: 1.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  background: rgba(100, 255, 218, 0.08);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+}
+
+
+/* ================================================
+   11. CONTACT SECTION
+================================================ */
+.contact-container {
+  max-width: 650px;
+}
+
+.contact-description {
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* FORM STYLING */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  /* block → label goes on its own line above the input */
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group textarea {
+  /* Comma in selector: apply SAME styles to BOTH elements */
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', sans-serif;
+  transition: var(--transition);
+  outline: none;
+  /* outline: none removes the default browser blue glow on focus.
+     We'll add our own custom focus style below. */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  /* :focus activates when user clicks into the input */
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.08);
+}
+
+.form-group textarea {
+  resize: vertical;
+  /* resize: vertical → user can resize textarea UP/DOWN only
+     resize: none → not resizable
+     resize: both → both directions (messy) */
+}
+
+#submit-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+/* Shows success/error feedback after form submit */
+.form-status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  min-height: 1.5rem;
+  /* min-height prevents layout shift when message appears */
+}
+
+.form-status.success { color: var(--accent); }
+.form-status.error   { color: #ff6b6b; }
+
+/* Social links */
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+
+/* ================================================
+   12. FOOTER
+================================================ */
+footer {
+  text-align: center;
+  padding: 2.5rem;
+  border-top: 1px solid rgba(100, 255, 218, 0.08);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+}
+
+.footer-sub {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+
+/* ================================================
+   13. ANIMATIONS
+   @keyframes defines HOW an animation moves
+================================================ */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    /* translateY(20px) = 20px below its normal position */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    /* Slides up to normal position */
+  }
+}
+
+/* A class we add with JS to animate elements on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* When JS adds class "visible", the element fades in.
+   This is the "scroll reveal" effect. */
+
+
+/* ================================================
+   14. RESPONSIVE DESIGN (Media Queries)
+   Media queries change styles based on screen width.
+
+   @media (max-width: 768px) means:
+   "Apply these styles ONLY when screen is 768px or smaller"
+   i.e., tablets and phones
+================================================ */
+@media (max-width: 768px) {
+
+  /* Hide desktop nav links on mobile */
+  .nav-links {
+    display: none;
+  }
+
+  /* Show hamburger button on mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Stack about section vertically on mobile */
+  .about-container {
+    grid-template-columns: 1fr;
+    /* 1fr = one column = full width */
+    gap: 2rem;
+  }
+
+  /* Stack stat cards in 2 columns on mobile */
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Adjust hero text size */
+  .hero-name {
+    font-size: 2.5rem;
+  }
+
+  .hero-role {
+    font-size: 1.4rem;
+  }
+
+  /* Stack buttons vertically on mobile */
+  .hero-buttons {
+    flex-direction: column;
+    /* column → buttons stack vertically */
+  }
+
+  .btn {
+    text-align: center;
+  }
+
+  /* Section padding reduced on mobile */
+  section {
+    padding: 3rem 1.2rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+}

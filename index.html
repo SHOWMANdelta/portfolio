@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<!-- DOCTYPE tells the browser: "This is an HTML5 page" -->
+
+<html lang="en">
+<!-- <html> is the root tag. Everything lives inside it.
+     lang="en" helps screen readers & search engines know the language -->
+
+<head>
+  <!-- <head> contains info FOR the browser, not shown to user -->
+
+  <meta charset="UTF-8">
+  <!-- charset="UTF-8" means: support all characters (Hindi, emojis, etc.) -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- This line makes the site mobile-friendly.
+       Without it, mobile phones zoom out and show a tiny page. -->
+
+  <title>Aditya Srivastava | Developer</title>
+  <!-- <title> appears in the browser tab -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- This connects your CSS file to this HTML file.
+       rel="stylesheet" tells browser: this file contains styling.
+       href="style.css" is the path to your CSS file. -->
+
+</head>
+
+<body>
+  <!-- <body> is what the user actually SEES on the screen -->
+
+  <!-- =============================================
+       SECTION 1: NAVBAR (Navigation Bar)
+       This is the top bar with links to each section.
+  ============================================= -->
+  <nav id="navbar">
+    <!-- <nav> is a semantic tag meaning "navigation area" -->
+
+    <div class="nav-logo">
+      <!-- class="nav-logo" lets CSS target this specific div for styling -->
+      &lt; Aditya /&gt;
+      <!-- &lt; and &gt; are HTML codes for < and >
+           So this displays as: <Aditya /> — a developer style logo -->
+    </div>
+
+    <ul class="nav-links">
+      <!-- <ul> = unordered list (bullets). We remove bullets using CSS.
+           Each <li> is one menu item. -->
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- href="#about" means: when clicked, scroll to the element
+           whose id="about" on this same page -->
+    </ul>
+
+    <button class="hamburger" id="hamburger">
+      <!-- This button shows on mobile (3 lines = hamburger icon)
+           It's hidden on desktop using CSS -->
+      <span></span>
+      <span></span>
+      <span></span>
+      <!-- These 3 empty <span> tags become 3 horizontal lines via CSS -->
+    </button>
+
+  </nav>
+
+  <!-- Mobile navigation menu (toggled by JS on hamburger click) -->
+  <div class="mobile-nav">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <!-- End of Navbar -->
+
+
+  <!-- =============================================
+       SECTION 2: HERO (First thing user sees)
+  ============================================= -->
+  <section id="hero">
+
+    <p class="hero-greeting">Hi, my name is</p>
+    <!-- Simple greeting line -->
+
+    <h1 class="hero-name">Aditya Srivastava</h1>
+    <!-- <h1> = Heading level 1. Most important heading on the page.
+         Only use ONE h1 per page. -->
+
+    <h2 class="hero-role">
+      I build things for the <span id="typewriter"></span><span class="cursor">|</span>
+      <!-- <h2> = Heading level 2 (second most important)
+           id="typewriter" is where JavaScript will type words like "web", "future"
+           class="cursor" is the blinking | cursor effect -->
+    </h2>
+
+    <p class="hero-description">
+      I'm a <span class="highlight">B.Tech CSE student</span>, 
+      passionate about building real-world projects and also a research enthusiast.
+      I love problem-solving, clean code, and continuous learning.
+    </p>
+    <!-- <span class="highlight"> lets us color just that word differently using CSS -->
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      <!-- <a> tags = links. We style them as buttons using CSS.
+           Clicking these scrolls to the matching section -->
+    </div>
+
+  </section>
+  <!-- End of Hero -->
+
+
+  <!-- =============================================
+       SECTION 3: ABOUT
+  ============================================= -->
+  <section id="about">
+
+    <p class="section-label">// 01. who am i</p>
+    <!-- Small label above the title. Style it with CSS using class -->
+
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+
+    <div class="about-container">
+      <!-- A div is just a box/container. No meaning by itself.
+           We use it to GROUP elements and style them together. -->
+
+      <div class="about-text">
+        <p>
+          I'm a 3rd year CS student at DDU Gorakhpur University. 
+          My journey in tech started with basic C programs and has evolved into 
+          building full web applications.
+        </p>
+        <p>
+          Currently, I'm focused on mastering <span class="highlight">DSA in C++</span>, 
+          building <span class="highlight">web development</span> skills, 
+          and preparing for <span class="highlight">campus placements</span>.
+        </p>
+        <p>Here are a few technologies I've been working with:</p>
+
+        <ul class="tech-list">
+          <!-- We'll style this as a 2-column list using CSS Grid -->
+          <li>C / C++</li>
+          <li>HTML & CSS</li>
+          <li>JavaScript</li>
+          <li>React (learning)</li>
+          <li>Git & GitHub</li>
+          <li>Data Structures</li>
+        </ul>
+      </div>
+
+      <div class="about-stats">
+        <!-- Right side: stat cards -->
+
+        <div class="stat-card">
+          <span class="stat-number">3rd</span>
+          <span class="stat-label">Year CSE Student</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">Technologies</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Will to Learn</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- End of About -->
+
+
+  <!-- =============================================
+       SECTION 4: SKILLS
+  ============================================= -->
+  <section id="skills">
+
+    <p class="section-label">// 02. what i know</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-divider"></div>
+
+    <div class="skills-inner">
+    <div class="skills-grid">
+      <!-- CSS Grid will arrange these cards side by side -->
+
+      <!-- SKILL CARD 1 -->
+      <div class="skill-card">
+        <h3>💻 Languages</h3>
+
+        <!-- Each skill bar has: label + percentage + visual bar -->
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>C++</span>
+            <span>75%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="75"></div>
+            <!-- data-width="75" is a custom attribute.
+                 JavaScript reads this to animate the bar to 75% width -->
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>C</span>
+            <span>80%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="80"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Python</span>
+            <span>50%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="50"></div>
+          </div>
+        </div>
+
+      </div>
+      <!-- End Skill Card 1 -->
+
+      <!-- SKILL CARD 2 -->
+      <div class="skill-card">
+        <h3>🌐 Web Development</h3>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>HTML</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="85"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>CSS</span>
+            <span>70%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="70"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>JavaScript</span>
+            <span>60%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="60"></div>
+          </div>
+        </div>
+
+      </div>
+      <!-- End Skill Card 2 -->
+
+      <!-- SKILL CARD 3 -->
+      <div class="skill-card">
+        <h3>🛠️ Tools & CS</h3>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Git & GitHub</span>
+            <span>70%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="70"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Data Structures</span>
+            <span>65%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="65"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>Problem Solving</span>
+            <span>70%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-width="70"></div>
+          </div>
+        </div>
+
+      </div>
+      <!-- End Skill Card 3 -->
+
+    </div>
+  </section>
+  <!-- End of Skills -->
+
+
+  <!-- =============================================
+       SECTION 5: PROJECTS
+  ============================================= -->
+  <section id="projects">
+
+    <p class="section-label">// 03. what i've built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-divider"></div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT CARD 1 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">📁</span>
+          <div class="project-links">
+            <!-- target="_blank" opens link in a NEW tab -->
+            <a href="#" target="_blank" title="GitHub">GitHub ↗</a>
+            <a href="#" target="_blank" title="Live Demo">Live ↗</a>
+          </div>
+        </div>
+
+        <h3 class="project-title">Physics Quiz App</h3>
+        <p class="project-description">
+          A React-based quiz application for NEET Physics preparation 
+          with chapter-wise questions and an analytics dashboard.
+        </p>
+
+        <div class="project-tags">
+          <!-- Small tech tags at the bottom of each card -->
+          <span class="tag">React</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Recharts</span>
+        </div>
+      </div>
+      <!-- End Project Card 1 -->
+
+      <!-- PROJECT CARD 2 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">📁</span>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+            <a href="#" target="_blank">Live ↗</a>
+          </div>
+        </div>
+
+        <h3 class="project-title">Portfolio Website</h3>
+        <p class="project-description">
+          This portfolio website built with pure HTML, CSS and JavaScript.
+          Features smooth scrolling, animations, and a responsive design.
+        </p>
+
+        <div class="project-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <!-- End Project Card 2 -->
+
+      <!-- PROJECT CARD 3 — Add more projects here! -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-icon">📁</span>
+          <div class="project-links">
+            <a href="#" target="_blank">GitHub ↗</a>
+          </div>
+        </div>
+
+        <h3 class="project-title">DSA Tracker</h3>
+        <p class="project-description">
+          A personal tracker for solving DSA problems topic-wise 
+          based on Striver's A2Z sheet, built to stay consistent.
+        </p>
+
+        <div class="project-tags">
+          <span class="tag">C++</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+      <!-- End Project Card 3 -->
+
+    </div>
+  </section>
+  <!-- End of Projects -->
+
+
+  <!-- =============================================
+       SECTION 6: CONTACT
+  ============================================= -->
+  <section id="contact">
+
+    <p class="section-label">// 04. get in touch</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-divider"></div>
+
+    <div class="contact-container">
+
+      <p class="contact-description">
+        I'm currently looking for internship opportunities. Whether you have 
+        a question, a project idea, or just want to connect — my inbox is always open!
+      </p>
+
+      <form id="contact-form">
+        <!-- <form> groups all input fields together.
+             We handle submission via JavaScript (no page reload needed) -->
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <!-- for="name" links this label to the input with id="name"
+               Clicking the label focuses the input — better UX! -->
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+          <!-- type="text" = text input box
+               placeholder = grey hint text shown when empty
+               required = form won't submit without this field filled -->
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          <!-- type="email" auto-validates email format -->
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+          <!-- <textarea> is a multi-line text box
+               rows="5" sets the default height -->
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          Send Message →
+        </button>
+        <!-- type="submit" triggers the form's submit event
+             JavaScript intercepts this and handles it -->
+
+        <p id="form-status" class="form-status"></p>
+        <!-- This empty <p> is where JS will show success/error messages -->
+
+      </form>
+
+      <div class="social-links">
+        <a href="https://github.com/" target="_blank" class="social-btn">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" class="social-btn">LinkedIn</a>
+        <a href="mailto:your@email.com" class="social-btn">Email</a>
+        <!-- mailto: opens the user's email app directly -->
+      </div>
+
+    </div>
+  </section>
+  <!-- End of Contact -->
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <p>Designed & Built by <span class="highlight">Aditya Srivastava</span></p>
+    <p class="footer-sub">Made with HTML, CSS & JavaScript</p>
+  </footer>
+
+
+  <!-- JavaScript file is linked at the BOTTOM of body (not in <head>)
+       WHY? Because HTML loads top to bottom. If JS is in <head>, 
+       it runs BEFORE the HTML elements exist, so it can't find them!
+       Putting JS at the end ensures all HTML is loaded first. -->
+  <script src="script.js"></script>
+
+</body>
+</html>
